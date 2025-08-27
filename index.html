@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Prediction Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f4f4f9;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .color-box {
+      width: 200px;
+      height: 200px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"] {
+      padding: 10px;
+      font-size: 18px;
+      width: 200px;
+      margin-top: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+    .correct {
+      color: green;
+    }
+    .wrong {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>Color Prediction Game</h1>
+  <div class="color-box" id="colorBox"></div>
+  <p>Guess the color of the box:</p>
+  <input type="text" id="colorGuess" placeholder="Enter color name (e.g., red)">
+  <br>
+  <button onclick="checkGuess()">Submit Guess</button>
+  <p class="result" id="result"></p>
+
+  <script>
+    // Generate a random color
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    // Set up the color and store the correct guess
+    let correctColor = getRandomColor();
+    document.getElementById('colorBox').style.backgroundColor = correctColor;
+
+    // Function to check the user's guess
+    function checkGuess() {
+      const userGuess = document.getElementById('colorGuess').value.toLowerCase();
+      const resultElement = document.getElementById('result');
+
+      // Check if the guess matches the color
+      if (userGuess === correctColor.toLowerCase()) {
+        resultElement.textContent = "Correct! Well done!";
+        resultElement.classList.remove('wrong');
+        resultElement.classList.add('correct');
+      } else {
+        resultElement.textContent = "Wrong guess! Try again!";
+        resultElement.classList.remove('correct');
+        resultElement.classList.add('wrong');
+      }
+
+      // Generate a new color for the next round
+      correctColor = getRandomColor();
+      document.getElementById('colorBox').style.backgroundColor = correctColor;
+      document.getElementById('colorGuess').value = ''; // Clear input field
+    }
+  </script>
+</body>
+</html>
